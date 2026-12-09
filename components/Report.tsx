@@ -79,13 +79,13 @@ function FlagCard({
       id={id}
       hidden={hidden}
       onClick={onSelect}
-      className={`scroll-mt-6 rounded-xl border bg-surface p-4 ${selected ? "border-ink ring-2 ring-ink" : "border-line"}`}
+      className={`scroll-mt-6 rounded-md border bg-surface p-4 ${selected ? "border-ink ring-2 ring-ink" : "border-line"}`}
     >
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {flag.confirmOnly ? (
           <span className={`${chip} ${chipNeutral}`}>Confirm</span>
         ) : (
-          <span className={`${chip} uppercase ${SEVERITY_CHIP[flag.severity]}`}>{flag.severity}</span>
+          <span className={`${chip} capitalize ${SEVERITY_CHIP[flag.severity]}`}>{flag.severity}</span>
         )}
         <a
           href={flag.source.url}
@@ -322,7 +322,7 @@ export default function Report({
 
       {explanation && <RejectionCard explanation={explanation} flags={report.flags} onSelect={select} />}
 
-      <section className={`rounded-xl border p-5 ${TONE_STYLE[summary.tone]}`}>
+      <section className={`rounded-md border p-5 ${TONE_STYLE[summary.tone]}`}>
         <p className="text-2xl font-bold">{summary.verdict}</p>
         <p className="mt-1 font-medium">{summary.counts}</p>
         <p className="mt-2 text-xs opacity-90">

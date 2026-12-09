@@ -40,7 +40,7 @@ export default function RulesModal({ label }: { label: string }) {
         ref={dialog}
         aria-labelledby="rules-title"
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        className="m-auto max-h-[85vh] w-[min(92vw,760px)] rounded-xl border border-line bg-surface p-0 text-ink backdrop:bg-black/50"
+        className="m-auto max-h-[85vh] w-[min(92vw,760px)] rounded-md border border-line bg-surface p-0 text-ink backdrop:bg-black/50"
       >
         <div className="sticky top-0 flex items-start justify-between gap-3 border-b border-line bg-surface p-4">
           <div>
@@ -59,7 +59,7 @@ export default function RulesModal({ label }: { label: string }) {
               <h3 className="font-bold">{m.label}</h3>
               {groupsFor(m.id).map((g) => (
                 <div key={g.title} className="mt-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">{g.title}</p>
+                  <p className="text-sm font-semibold text-muted">{g.title}</p>
                   <ul className="mt-1 space-y-1 text-sm">
                     {g.rules.map((r) => (
                       <li key={r.id}>

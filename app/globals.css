@@ -1,40 +1,45 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-text), system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-text), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-/* Colours are named by purpose, so dark mode only has to swap the values below. */
+/*
+  A print proof: the page is the press bed, panels are proof sheets, red is reserved for problems.
+  Colours are named by purpose, so dark mode only has to swap the values below.
+*/
 @theme {
-  --color-page: #f5f6f3;
-  --color-surface: #ffffff;
-  --color-raised: #eef1ed;
-  --color-ink: #16201b;
-  --color-muted: #5b6660;
-  --color-line: #dce1dc;
-  --color-brand: #0f6b4f;
+  --color-page: #e3e6e1;
+  --color-surface: #fbfbf8;
+  --color-raised: #eef0ea;
+  --color-ink: #141a22;
+  --color-muted: #55606b;
+  --color-line: #cdd2cb;
+  --color-brand: #0a6f99;
   --color-brand-ink: #ffffff;
-  --color-high: #b42318;
-  --color-high-soft: #fdecea;
-  --color-medium: #a5520a;
-  --color-medium-soft: #fdf1dc;
+  --color-high: #b8211a;
+  --color-high-soft: #fbe9e6;
+  --color-medium: #9a5400;
+  --color-medium-soft: #fbefd5;
   --color-low: #1d4ed8;
-  --color-low-soft: #e8eefc;
-  --color-pass: #15803d;
-  --color-pass-soft: #e4f4e9;
+  --color-low-soft: #e6edfb;
+  --color-pass: #17703a;
+  --color-pass-soft: #e1f2e6;
+  --color-proof: #d4261c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page: #0e1311;
-    --color-surface: #151c19;
-    --color-raised: #1c2521;
-    --color-ink: #e5ebe7;
-    --color-muted: #9aa69f;
-    --color-line: #2a3530;
-    --color-brand: #3ccf98;
-    --color-brand-ink: #062a1d;
+    --color-page: #0d1117;
+    --color-surface: #151b23;
+    --color-raised: #1c242e;
+    --color-ink: #e8edf2;
+    --color-muted: #9aa6b2;
+    --color-line: #2b3541;
+    --color-brand: #4cc2f0;
+    --color-brand-ink: #04202d;
     --color-high: #ff8f85;
     --color-high-soft: #3b1714;
     --color-medium: #f3b65b;
@@ -43,6 +48,7 @@
     --color-low-soft: #16233f;
     --color-pass: #74d69e;
     --color-pass-soft: #11301f;
+    --color-proof: #ff6b5e;
   }
 }
 
@@ -53,6 +59,70 @@
 body {
   background: var(--color-page);
   color: var(--color-ink);
+  font-family: var(--font-text), system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display-face), var(--font-text), system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-brand-ink);
+}
+
+/* One clear keyboard ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Crop marks: the corners a printer trims to. Marks the area that will be printed. */
+.crop {
+  --m: 12px;
+  --w: 1.5px;
+  --c: var(--color-ink);
+  position: relative;
+}
+.crop::before,
+.crop::after {
+  content: "";
+  position: absolute;
+  width: var(--m);
+  height: var(--m);
+  pointer-events: none;
+  opacity: 0.55;
+}
+.crop::before {
+  top: -8px;
+  left: -8px;
+  border-top: var(--w) solid var(--c);
+  border-left: var(--w) solid var(--c);
+}
+.crop::after {
+  bottom: -8px;
+  right: -8px;
+  border-bottom: var(--w) solid var(--c);
+  border-right: var(--w) solid var(--c);
+}
+
+/* The hero specimen: a pen mark draws under the risky claim, then the margin note arrives. One sequence, once. */
+@keyframes draw-mark {
+  from { background-size: 0% 3px; }
+  to { background-size: 100% 3px; }
+}
+@keyframes note-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.mark {
+  background: linear-gradient(var(--color-proof), var(--color-proof)) no-repeat left 100% / 100% 3px;
+  padding-bottom: 2px;
+  animation: draw-mark 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.6s backwards;
+}
+.mark-note {
+  animation: note-in 0.5s ease-out 1.5s backwards;
 }
 
 /* A short ring pulse to show where a click landed (a flag card, a phrase in the label). */
@@ -65,6 +135,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none; outline: 2px solid var(--color-brand); }
+  .mark, .mark-note { animation: none; }
 }
 
 /* Export PDF prints the report alone, in light colours. */

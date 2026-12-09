@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Artwork } from "@/components/ArtworkPreview";
 import PackCalculator, { EMPTY_DIMENSIONS, toDimensions, type DimensionsDraft } from "@/components/PackCalculator";
 import ContactForm from "@/components/ContactForm";
+import Hero from "@/components/Hero";
 import Report from "@/components/Report";
 import RulesModal from "@/components/RulesModal";
 import { card, chip, secondaryButton } from "@/components/styles";
@@ -461,17 +462,12 @@ export default function Home() {
 
   return (
     <div className="min-h-full">
-      <header className="border-b border-line bg-surface print:hidden">
+      <header className="border-b border-line bg-surface/80 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand font-bold text-brand-ink" aria-hidden>
-              S
-            </span>
-            <div>
-              <h1 className="text-xl font-bold leading-tight">ShelfReady</h1>
-              <p className="text-sm text-muted">Catch label problems before you print, for every market and channel you sell on.</p>
-            </div>
-          </div>
+          <a href="#" className="flex items-center gap-3" aria-label="ShelfReady home">
+            <span className="crop m-2 block h-6 w-6 rounded-[2px] bg-proof" aria-hidden />
+            <span className="font-display text-xl font-extrabold leading-tight">ShelfReady</span>
+          </a>
           <div className="flex flex-wrap items-center gap-2">
             <Menu label="Try a sample">
               {EXAMPLES.map((e) => (
@@ -519,7 +515,9 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-8 print:block">
+      <Hero />
+
+      <main id="check" className="scroll-mt-4 mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-8 print:block">
         <section className={`${card} h-fit space-y-5 p-5 lg:sticky lg:top-6 print:hidden`} aria-label="Your label">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -784,7 +782,7 @@ export default function Home() {
               type="button"
               onClick={() => check()}
               disabled={busy !== null}
-              className="flex-1 rounded-lg bg-brand px-5 py-2.5 font-semibold text-brand-ink hover:opacity-90 disabled:opacity-50"
+              className="flex-1 rounded-md bg-brand px-5 py-2.5 font-semibold text-brand-ink hover:opacity-90 disabled:opacity-50"
             >
               {busy === "check" ? "Checking…" : "Check"}
             </button>
@@ -799,7 +797,7 @@ export default function Home() {
           {problem && (
             <div
               role="alert"
-              className={`rounded-xl border p-4 print:hidden ${problem.kind === "input" ? "border-medium bg-medium-soft text-medium" : "border-high bg-high-soft text-high"}`}
+              className={`rounded-md border p-4 print:hidden ${problem.kind === "input" ? "border-medium bg-medium-soft text-medium" : "border-high bg-high-soft text-high"}`}
             >
               <p className="font-semibold">{problem.kind === "input" ? "We need a little more" : "Something went wrong"}</p>
               <p className="mt-1 text-sm">{problem.text}</p>

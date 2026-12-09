@@ -12,10 +12,10 @@ export const SEVERITY_MARK = {
   low: "bg-low-soft decoration-low",
 };
 
-export const card = "rounded-xl border border-line bg-surface";
+export const card = "rounded-md border border-line bg-surface shadow-[0_1px_0_rgba(20,26,34,0.04)]";
 export const chip = "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold";
 export const chipNeutral = "border border-ink/30 bg-raised text-ink";
 export const chipUnverified = "border border-medium bg-medium-soft text-medium";
-export const sectionLabel = "text-xs font-semibold uppercase tracking-wide text-muted";
+export const sectionLabel = "text-sm font-semibold text-muted";
 export const secondaryButton =
-  "rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-raised disabled:opacity-50";
+  "rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-raised disabled:opacity-50";

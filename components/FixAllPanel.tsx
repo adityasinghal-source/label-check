@@ -54,7 +54,7 @@ export default function FixAllPanel({ report, onRecheck }: { report: Report; onR
         type="button"
         onClick={() => setOpen(true)}
         disabled={nothingToFix}
-        className="rounded-lg bg-brand px-4 py-2 font-semibold text-brand-ink hover:opacity-90 disabled:opacity-50"
+        className="rounded-md bg-brand px-4 py-2 font-semibold text-brand-ink hover:opacity-90 disabled:opacity-50"
       >
         {nothingToFix ? "Nothing to fix automatically" : "Fix all"}
       </button>
@@ -62,10 +62,10 @@ export default function FixAllPanel({ report, onRecheck }: { report: Report; onR
   }
 
   const diff = showChanges ? wordDiff(report.labelText, filled) : null;
-  const boxClass = "whitespace-pre-wrap break-words rounded-xl border bg-surface p-4 leading-8";
+  const boxClass = "whitespace-pre-wrap break-words rounded-md border bg-surface p-4 leading-8";
 
   return (
-    <section id="fix-all" className="space-y-4 rounded-xl border border-pass/40 bg-pass-soft p-4">
+    <section id="fix-all" className="space-y-4 rounded-md border border-pass/40 bg-pass-soft p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-semibold">Before and after</h3>
         <label className="flex items-center gap-2 text-sm">

@@ -20,7 +20,7 @@ export default function HighlightedLabel({
   id?: string;
 }) {
   return (
-    <p id={id} className="whitespace-pre-wrap break-words rounded-xl border border-line bg-surface p-4 leading-8">
+    <p id={id} className="whitespace-pre-wrap break-words rounded-md border border-line bg-surface p-4 leading-8">
       {highlightSegments(text, flags).map((segment, i) => {
         if (segment.flagIndexes.length === 0) return <span key={i}>{segment.text}</span>;
         // Flags are sorted high to low, so the first covering flag is the most severe.
